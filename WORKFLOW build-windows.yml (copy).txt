@@ -97,7 +97,8 @@ jobs:
           fetch() {   # fetch <url> <sha256> <folder>
             curl -fsSL --retry 4 -o llama.zip "$1"
             echo "$2  llama.zip" | sha256sum -c -
-            rm -rf llama && mkdir -p llama && (cd llama && unzip -q ../llama.zip)
+            # Python's own zip reader: the Windows machine's Git Bash no longer carries unzip (22 December 2026)
+            rm -rf llama && mkdir -p llama && python -m zipfile -e llama.zip llama
             srv="$(find llama -name llama-server.exe -type f | head -n 1)"
             if [ -z "$srv" ]; then echo "::error::llama-server.exe is not in $1"; exit 1; fi
             mkdir -p "$3"
