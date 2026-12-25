@@ -1,10 +1,10 @@
-Inkwell 7.54 for Windows
+Inkwell 7.55 for Windows
 ========================
 
 WHAT IS HERE
 ------------
-- Releases: the ready-made 7.54 installer, built by GitHub from this kit (the newest "Inkwell 7.54 for
-  Windows"). A 7.54 package was not made here this time.
+- Releases: the ready-made 7.55 installer, built by GitHub from this kit (the newest "Inkwell 7.55 for
+  Windows"). A 7.55 package was not made here this time.
 - builds/: the ready-made 7.53 Windows package (the page folder; open Inkwell.html, or let GitHub build the installer). Download it and follow
   "READ ME WINDOWS.txt".
 - The build kit: the same files GitHub Actions builds from
@@ -14,8 +14,12 @@ WHAT IS HERE
 - INKWELL_HANDOFF_v7p*.txt: the notes from each version, newest last.
 - LICENCE.txt: all rights reserved; no licence is granted.
 
-Look for "v7.54" beside the date at the top of Inkwell to know this
+Look for "v7.55" beside the date at the top of Inkwell to know this
 version is running.
+
+New in 7.55: the window opens at the size it was left at (cut to the screen if that screen is
+smaller), and the first time at most of the screen. The introduction door of the third design, the
+owner's choice, fills the whole window by Day and by Night. See INKWELL_HANDOFF_v7p55.txt.
 
 New in 7.54: two engines for the writing model, as Ingenium carries them. The proven engine,
 llama.cpp b12833 (the one 7.53 carries), stays the default and runs the measured writing model as
