@@ -1,10 +1,10 @@
-Inkwell 7.55 for Windows
+Inkwell 7.56 for Windows
 ========================
 
 WHAT IS HERE
 ------------
-- Releases: the ready-made 7.55 installer, built by GitHub from this kit (the newest "Inkwell 7.55 for
-  Windows"). A 7.55 package was not made here this time.
+- Releases: the ready-made 7.56 installer, built by GitHub from this kit (the newest "Inkwell 7.56 for
+  Windows"). A 7.56 package was not made here this time.
 - builds/: the ready-made 7.53 Windows package (the page folder; open Inkwell.html, or let GitHub build the installer). Download it and follow
   "READ ME WINDOWS.txt".
 - The build kit: the same files GitHub Actions builds from
@@ -14,8 +14,11 @@ WHAT IS HERE
 - INKWELL_HANDOFF_v7p*.txt: the notes from each version, newest last.
 - LICENCE.txt: all rights reserved; no licence is granted.
 
-Look for "v7.55" beside the date at the top of Inkwell to know this
+Look for "v7.56" beside the date at the top of Inkwell to know this
 version is running.
+
+New in 7.56: Inkwell has its own Author Studio, at the head of the Studio menu: change the words, the place or the look of any part of
+the top bar or the desk, take any change back, and keep versions; your documents, their words and the suggestions are never changed.
 
 New in 7.55: the window opens at the size it was left at (cut to the screen if that screen is
 smaller), and the first time at most of the screen. The introduction door of the third design, the
