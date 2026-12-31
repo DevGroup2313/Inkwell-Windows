@@ -183,7 +183,7 @@ jobs:
       - name: Keep the installer with this run
         uses: actions/upload-artifact@v4
         with:
-          name: Inkwell-Windows
+          name: inkwell-windows
           path: out/${{ env.SETUP_NAME }}
           if-no-files-found: error
 
@@ -193,11 +193,35 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # 7.57, the owner's rule of 29 December 2026 ("Every app downloads the same way"): the newest build for each device is
+          # the release marked the latest, named "Inkwell <version> for <device> (<date>)", with its install steps in its notes, under a
+          # tag that never changes (so one link always gives the newest); each build also keeps its own release; this page's
+          # summary gives the direct link and the Releases page.
+          day="$(date -u '+%e %B %Y' | sed 's/^ *//')"
           tag="windows-build-${{ github.run_number }}"
-          title="Inkwell ${INKWELL_VERSION} for Windows (build ${{ github.run_number }})"
+          title="Inkwell ${INKWELL_VERSION} for Windows, build ${{ github.run_number }} (${day})"
           notes="Download ${SETUP_NAME} under Assets and open it. Python is not needed. If Windows SmartScreen says it protected your PC, choose More info, then Run anyway (the installer is not signed with a paid certificate). To remove Inkwell: Settings, Apps, Inkwell, Uninstall; your documents stay. Built from commit ${{ github.sha }}."
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "out/$SETUP_NAME" --clobber
           else
             gh release create "$tag" "out/$SETUP_NAME" --target "${{ github.sha }}" --title "$title" --notes "$notes"
           fi
+          latest="inkwell-windows"; stable="Inkwell-Windows-Setup.exe"
+          cp "out/$SETUP_NAME" "out/$stable"
+          ltitle="Inkwell ${INKWELL_VERSION} for Windows (${day})"
+          lnotes="The newest Inkwell for Windows, ${INKWELL_VERSION} (build ${{ github.run_number }}): ${stable}. ${notes//${SETUP_NAME}/${stable}} Every build also keeps its own release (windows-build-N)."
+          if gh release view "$latest" >/dev/null 2>&1; then
+            gh release upload "$latest" "out/$stable" --clobber
+          else
+            gh release create "$latest" "out/$stable" --target "${{ github.sha }}" --title "$ltitle" --notes "$lnotes"
+          fi
+          gh release edit "$latest" --title "$ltitle" --notes "$lnotes"
+          rid="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${latest}" --jq .id)"
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/releases/${rid}" -f make_latest=true >/dev/null
+          {
+            echo "### Inkwell ${INKWELL_VERSION} for Windows (${day})"
+            echo "- Download the newest: [${stable}](https://github.com/${GITHUB_REPOSITORY}/releases/download/${latest}/${stable}) (the release \"${ltitle}\", marked the latest)"
+            echo "- This build's own release: [${title}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${tag})"
+            echo "- Every build: [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases)"
+            echo "- Under Artifacts on this page: inkwell-windows"
+          } >> "$GITHUB_STEP_SUMMARY"
