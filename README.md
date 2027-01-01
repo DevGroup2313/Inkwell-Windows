@@ -1,4 +1,4 @@
-Inkwell 7.57 for Windows
+Inkwell 7.58 for Windows
 ========================
 
 DOWNLOAD INKWELL
@@ -20,9 +20,9 @@ marked the latest, named "Inkwell <version> for <device> (<date>)", with its ins
 
 WHAT IS HERE
 ------------
-- Releases: the ready-made 7.57 installer, built by GitHub from this kit: the release tagged inkwell-windows, named
+- Releases: the ready-made 7.58 installer, built by GitHub from this kit: the release tagged inkwell-windows, named
   "Inkwell <version> for Windows (<date>)" and marked the latest, always holds the newest (Inkwell-Windows-Setup.exe),
-  and each build keeps its own release too. A 7.57 package was not made here this time.
+  and each build keeps its own release too. A 7.58 package was not made here this time.
 - builds/: the ready-made 7.53 Windows package (the page folder; open Inkwell.html, or let GitHub build the installer). Download it and follow
   "READ ME WINDOWS.txt".
 - The build kit: the same files GitHub Actions builds from
@@ -32,8 +32,10 @@ WHAT IS HERE
 - INKWELL_HANDOFF_v7p*.txt: the notes from each version, newest last.
 - LICENCE.txt: all rights reserved; no licence is granted.
 
-Look for "v7.57" beside the date at the top of Inkwell to know this
+Look for "v7.58" beside the date at the top of Inkwell to know this
 version is running.
+
+New in 7.58: Inkwell's icon is a little bigger on the Mac's dock and desktop, the Windows desktop and the Fire tablet's home screen, so it stands as large as the family's other apps; its seal and its colours are as they were.
 
 New in 7.57: Tabula no longer flashes a pale band at the foot of the page while you type, by Day or by Night; its sheets follow a
 change of theme at once, and the line above the page is easier to read by Day. The Guide's "This copy" says again that
